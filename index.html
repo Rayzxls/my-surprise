@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8" />
+<title>ของขวัญสำหรับเธอ 💙</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Archivo:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+*{box-sizing:border-box;}
+body{
+  margin:0;
+  font-family:"Tahoma",sans-serif;
+  overflow-x:hidden;
+}
+
+/* ---------- HEART LOADER (จาก index.html) ---------- */
+#loader{
+  position:fixed;
+  inset:0;
+  background:#101010;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  z-index:20;
+  animation:fadeOut .9s ease forwards;
+  animation-delay:7s;
+}
+@keyframes fadeOut{to{opacity:0;visibility:hidden;}}
+
+canvas{position:absolute;width:100%;height:100%;}
+
+.namebox{
+  color:#fff;
+  position:relative;
+  text-align:center;
+}
+.namebox h1{
+  font-family:"Pacifico",cursive;
+  margin:0;
+  font-size:32px;
+}
+.namebox p{
+  font-family:"Archivo",sans-serif;
+  opacity:0;
+  margin-top:10px;
+  animation:show 2s ease 1.3s forwards;
+}
+@keyframes show{to{opacity:1;}}
+
+/* ---------- LETTER SECTION ---------- */
+.section{
+  width:100%;
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:#7faac0;
+}
+
+.envelope{
+  width:430px;
+  height:280px;
+  background:#fff;
+  border-radius:18px;
+  border:2px solid #e0e0e0;
+  position:relative;
+  cursor:pointer;
+  overflow:hidden;
+  box-shadow:0 26px 48px rgba(0,0,0,.16);
+  opacity:0;
+  transform:translateY(18px);
+  transition:.7s ease;
+}
+.envelope.show{opacity:1;transform:translateY(0);}
+
+.flap{
+  position:absolute;top:0;left:0;width:100%;height:65%;
+  background:#f3f3f3;
+  clip-path:polygon(0 0,100% 0,50% 100%);
+  transform-origin:50% 0;
+  transition:.6s ease;
+  z-index:3;
+}
+
+.ribbon{
+  position:absolute;top:54%;left:50%;
+  transform:translate(-50%,-50%);
+  width:150px;height:34px;
+  background:#ff6fa8;
+  border-radius:9px;
+  z-index:4;
+}
+.ribbon:before,.ribbon:after{
+  content:"";position:absolute;width:20px;height:20px;
+  background:#ff4d88;top:50%;
+  transform:translateY(-50%) rotate(45deg);
+}
+.ribbon:before{left:-9px;}
+.ribbon:after{right:-9px;}
+
+.paper{
+  position:absolute;left:50%;bottom:-140px;
+  transform:translateX(-50%);
+  width:300px;background:#ffffff;border-radius:14px;
+  box-shadow:0 18px 34px rgba(0,0,0,.18);
+  padding:18px;
+  transition:.7s ease;
+  z-index:1;
+}
+
+.envelope.open .flap{transform:rotateX(170deg);}
+.envelope.open .paper{bottom:22px;}
+
+.hint{
+  position:absolute;
+  bottom:28px;
+  color:#fff;
+}
+
+/* ---------- MODAL ---------- */
+.overlay{
+  position:fixed;inset:0;
+  background:rgba(0,0,0,.28);
+  display:flex;justify-content:center;align-items:center;
+  opacity:0;pointer-events:none;transition:.35s ease;
+}
+.overlay.show{opacity:1;pointer-events:auto;}
+
+.msg{
+  background:#fff;padding:26px;border-radius:18px;
+  box-shadow:0 26px 48px rgba(0,0,0,.2);
+  transform:translateY(16px);
+  opacity:0;
+  width:340px;
+  text-align:center;
+  transition:.4s ease;
+}
+.overlay.show .msg{transform:translateY(0);opacity:1;}
+
+.next{
+  border:0;border-radius:999px;
+  padding:10px 22px;margin-top:12px;
+  background:#ff6fa8;color:#fff;
+  cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+
+<!-- ❤️ HEART LOADER -->
+<div id="loader">
+  <canvas id="pinkboard"></canvas>
+
+  <div class="namebox">
+    <h1>For You 💗</h1>
+    <p>Happy New Year .</p>
+  </div>
+</div>
+
+<!-- LETTER -->
+<section class="section">
+  <div class="envelope" id="env">
+    <div class="flap"></div>
+    <div class="ribbon"></div>
+  </div>
+
+  <div class="hint">(คลิกที่ซองเพื่อเปิด)</div>
+</section>
+
+<!-- MODAL -->
+<div class="overlay" id="overlay">
+  <div class="msg">
+    ถ้าได้อ่านจดหมายฉบับนี้ 😊<br>
+     เนสอยากบอกให้มิ้วรู้ว่า เนสรักมิ้วมากๆนะครับถึงจะใช้เวลาด้วยกันได้ไม่นานเเต่มิ้วเป็นสิ่งที่ดีที่สุดที่เข้ามาในชีวิตเนสปีนี้เลย <br>
+      เนสอยากอยู่กับมิ้วไปนานๆนะครับ ในปีนี้เนสได้ทำของขวัญชิ้นนี้ขึ้นมาให้มิ้วนะครับ ถือว่าเป็นของขวัญปีไหม่นะครับ 😊❤️
+    <button class="next" onclick="goNext()">ไปต่อ</button>
+  </div>
+</div>
+
+<script>
+/* --- HEART PARTICLE SCRIPT (เหมือน index.html) --- */
+var settings={particles:{length:500,duration:2,velocity:100,effect:-0.75,size:30}};
+(function(){var b=0,c=["ms","moz","webkit","o"];for(var a=0;a<c.length&&!window.requestAnimationFrame;++a){window.requestAnimationFrame=window[c[a]+"RequestAnimationFrame"];window.cancelAnimationFrame=window[c[a]+"CancelAnimationFrame"]||window[c[a]+"CancelRequestAnimationFrame"]}if(!window.requestAnimationFrame){window.requestAnimationFrame=function(h,e){var d=new Date().getTime();var f=Math.max(0,16-(d-b));var g=window.setTimeout(function(){h(d+f)},f);b=d+f;return g}}if(!window.cancelAnimationFrame){window.cancelAnimationFrame=function(d){clearTimeout(d)}}})();
+var Point=function(x,y){this.x=x||0;this.y=y||0};
+Point.prototype.clone=function(){return new Point(this.x,this.y)};
+Point.prototype.length=function(len){if(len===undefined)return Math.sqrt(this.x*this.x+this.y*this.y);this.normalize();this.x*=len;this.y*=len;return this};
+Point.prototype.normalize=function(){var len=this.length();this.x/=len;this.y/=len;return this};
+
+var Particle=function(){this.position=new Point();this.velocity=new Point();this.acceleration=new Point();this.age=0};
+Particle.prototype.initialize=function(x,y,dx,dy){this.position.x=x;this.position.y=y;this.velocity.x=dx;this.velocity.y=dy;this.acceleration.x=dx*settings.particles.effect;this.acceleration.y=dy*settings.particles.effect;this.age=0};
+Particle.prototype.update=function(dt){this.position.x+=this.velocity.x*dt;this.position.y+=this.velocity.y*dt;this.velocity.x+=this.acceleration.x*dt;this.velocity.y+=this.acceleration.y*dt;this.age+=dt};
+Particle.prototype.draw=function(ctx,image){function ease(t){return(--t)*t*t+1}var size=image.width*ease(this.age/settings.particles.duration);ctx.globalAlpha=1-this.age/settings.particles.duration;ctx.drawImage(image,this.position.x-size/2,this.position.y-size/2,size,size)};
+
+var ParticlePool=function(len){var particles=new Array(len);for(var i=0;i<len;i++)particles[i]=new Particle();var firstActive=0,firstFree=0,duration=settings.particles.duration;this.add=function(x,y,dx,dy){particles[firstFree].initialize(x,y,dx,dy);firstFree++;if(firstFree===len)firstFree=0;if(firstActive===firstFree)firstActive++;if(firstActive===len)firstActive=0};this.update=function(dt){if(firstActive<firstFree){for(var i=firstActive;i<firstFree;i++)particles[i].update(dt)}if(firstFree<firstActive){for(var i=firstActive;i<len;i++)particles[i].update(dt);for(var i=0;i<firstFree;i++)particles[i].update(dt)}while(particles[firstActive].age>=duration&&firstActive!==firstFree){firstActive++;if(firstActive===len)firstActive=0}};this.draw=function(ctx,image){if(firstActive<firstFree){for(var i=firstActive;i<firstFree;i++)particles[i].draw(ctx,image)}if(firstFree<firstActive){for(var i=firstActive;i<len;i++)particles[i].draw(ctx,image);for(var i=0;i<firstFree;i++)particles[i].draw(ctx,image)}}};
+
+(function(canvas){var ctx=canvas.getContext("2d"),pool=new ParticlePool(settings.particles.length),rate=settings.particles.length/settings.particles.duration,time;function pointOnHeart(t){return new Point(160*Math.pow(Math.sin(t),3),130*Math.cos(t)-50*Math.cos(2*t)-20*Math.cos(3*t)-10*Math.cos(4*t)+25)}var image=(function(){var c=document.createElement("canvas"),x=c.getContext("2d");c.width=settings.particles.size;c.height=settings.particles.size;function to(t){var p=pointOnHeart(t);p.x=settings.particles.size/2+p.x*settings.particles.size/350;p.y=settings.particles.size/2-p.y*settings.particles.size/350;return p}x.beginPath();var t=-Math.PI,p=to(t);x.moveTo(p.x,p.y);while(t<Math.PI){t+=0.01;p=to(t);x.lineTo(p.x,p.y)}x.closePath();x.fillStyle="#1e88e5";x.fill();var img=new Image();img.src=c.toDataURL();return img})();function render(){requestAnimationFrame(render);var newTime=new Date().getTime()/1000,dt=newTime-(time||newTime);time=newTime;ctx.clearRect(0,0,canvas.width,canvas.height);var amount=rate*dt;for(var i=0;i<amount;i++){var pos=pointOnHeart(Math.PI-2*Math.PI*Math.random());var dir=pos.clone().length(settings.particles.velocity);pool.add(canvas.width/2+pos.x,canvas.height/2-pos.y,dir.x,-dir.y)}pool.update(dt);pool.draw(ctx,image)}function onResize(){canvas.width=canvas.clientWidth;canvas.height=canvas.clientHeight}window.onresize=onResize;setTimeout(function(){onResize();render()},10)})(document.getElementById("pinkboard"));
+
+/* ----- LETTER LOGIC ----- */
+const env=document.getElementById("env");
+const overlay=document.getElementById("overlay");
+
+/* แสดงซองหลังหัวใจ */
+setTimeout(()=> env.classList.add("show"), 7500);
+
+/* เปิดซอง */
+env.addEventListener("click", ()=>{
+  env.classList.add("open");
+  setTimeout(()=> overlay.classList.add("show"), 700);
+});
+
+/* ไปต่อ */
+function goNext(){
+  overlay.classList.remove("show");
+  setTimeout(()=> window.location.href="memorylane.html", 350);
+}
+</script>
+
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

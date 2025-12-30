@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Surprise For You ✨</title>
+
+<style>
+/* ------------ GLOBAL ------------ */
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:"Poppins",system-ui,-apple-system;
+}
+
+body{
+  min-height:100vh;
+  overflow-x:hidden;
+  background:linear-gradient(140deg,#f8e1f4,#e6cdfa,#c9e9ff);
+  background-size:300% 300%;
+  animation:bgMove 18s ease infinite;
+}
+
+@keyframes bgMove{
+  0%{background-position:0 50%;}
+  50%{background-position:100% 50%;}
+  100%{background-position:0 50%;}
+}
+
+.container{
+  max-width:850px;
+  margin:0 auto;
+  padding:24px;
+  animation:fadeUp .9s ease forwards;
+  transform:translateY(10px);
+  opacity:0;
+}
+
+@keyframes fadeUp{
+  to{transform:none;opacity:1;}
+}
+
+/* ------------ HEADER ------------ */
+header{text-align:center;margin-bottom:28px;}
+h1{
+  color:#6a4c93;
+  font-weight:700;
+  text-shadow:0 8px 20px rgba(0,0,0,.08);
+}
+
+/* ------------ LETTER ------------ */
+.letter-container{
+  background:rgba(255,255,255,.8);
+  border-radius:20px;
+  padding:26px;
+  backdrop-filter:blur(6px);
+  box-shadow:0 22px 40px rgba(0,0,0,.12);
+  position:relative;
+}
+
+.letter{
+  line-height:1.7;
+  color:#333;
+  font-size:1.05rem;
+}
+
+/* ------------ SURPRISE BUTTON ------------ */
+.surprise-button-container{text-align:center;margin:26px 0;}
+
+.surprise-button{
+  border:0;
+  border-radius:999px;
+  padding:14px 42px;
+  font-size:1.2rem;
+  font-weight:600;
+  color:#fff;
+  cursor:pointer;
+  background:linear-gradient(45deg,#ff8fb1,#ffa6e1,#a78bfa);
+  background-size:260% 260%;
+  animation:btnMove 5s ease infinite;
+  box-shadow:0 18px 30px rgba(167,139,250,.4);
+}
+
+@keyframes btnMove{
+  0%{background-position:0 50%;}
+  50%{background-position:100% 50%;}
+  100%{background-position:0 50%;}
+}
+
+.surprise-button:hover{transform:translateY(-2px) scale(1.02);}
+
+/* ------------ MODAL ------------ */
+.modal-overlay{
+  position:fixed;inset:0;
+  display:flex;justify-content:center;align-items:center;
+  background:rgba(0,0,0,.55);
+  backdrop-filter:blur(4px);
+  opacity:0;visibility:hidden;
+  transition:.35s ease;
+  z-index:1000;
+}
+
+.modal-overlay.active{opacity:1;visibility:visible;}
+
+.modal{
+  width:92%;max-width:620px;
+  background:#fff;
+  border-radius:22px;
+  padding:28px;
+  transform:translateY(16px) scale(.95);
+  transition:.35s ease;
+  box-shadow:0 26px 46px rgba(0,0,0,.25);
+}
+
+.modal-overlay.active .modal{
+  transform:none;
+}
+
+.modal-close{
+  border:0;
+  background:transparent;
+  font-size:26px;
+  right:16px;top:12px;
+  position:absolute;
+  color:#6a4c93;
+  cursor:pointer;
+}
+
+.modal-header{text-align:center;margin-bottom:16px;}
+
+/* ------------ PLAYLIST ------------ */
+.playlist{
+  background:#faf9ff;
+  border-radius:16px;
+  padding:16px;
+  max-height:300px;
+  overflow-y:auto;
+}
+
+.playlist-item{
+  display:flex;
+  align-items:center;
+  gap:14px;
+  padding:12px;
+  border-radius:14px;
+  margin-bottom:10px;
+  background:#f2efff;
+  transition:.25s ease;
+}
+
+.playlist-item:hover{
+  transform:translateX(4px);
+  background:#e8e3ff;
+}
+
+.playlist-item img{
+  width:44px;height:44px;border-radius:50%;object-fit:cover;
+}
+
+.playlist-item-title{font-weight:600;color:#5b46a4;}
+.playlist-item-artist{font-size:.85rem;color:#777;}
+
+.playlist-item-play{
+  margin-left:auto;
+  border:0;
+  background:#fff;
+  width:34px;height:34px;
+  border-radius:50%;
+  color:#6a4c93;
+  box-shadow:0 6px 14px rgba(0,0,0,.12);
+  cursor:pointer;
+}
+
+/* ------------ BACK BUTTON ------------ */
+.back-button{
+  display:inline-block;
+  margin-top:20px;
+  padding:10px 22px;
+  border-radius:999px;
+  color:#6a4c93;
+  border:2px solid #6a4c93;
+  text-decoration:none;
+  font-weight:600;
+}
+
+.back-button:hover{
+  background:#6a4c93;color:#fff;
+}
+
+/* FLOAT ITEMS */
+.floating-element{position:absolute;pointer-events:none;opacity:.7;}
+
+.cursor-effect{
+  position:absolute;width:13px;height:13px;
+  background:rgba(255,160,193,.7);
+  border-radius:50%;opacity:0;transition:.4s;
+}
+
+</style>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+
+<div class="container">
+<header>
+  <h1>ถึงมิ้ว เบบี๋ ของเนส ❤️</h1>
+</header>
+
+<div class="letter-container">
+  <div class="letter" id="typed-text"></div>
+</div>
+
+<div class="surprise-button-container">
+  <button class="surprise-button" id="surprise-button">ของขวัญปีไหม่ 🎁</button>
+</div>
+
+<a href="javascript:history.back()" class="back-button">
+<i class="fas fa-arrow-left"></i> Back
+</a>
+</div>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modal-overlay">
+  <div class="modal">
+    <button class="modal-close" id="modal-close">×</button>
+
+    <div class="modal-header">
+      <h2>🎉 ของขวัญสุดพิเศษ 🎉</h2>
+      <p style="color:#777">เพลงสำหรับมิ้ว :)) 💕</p>
+    </div>
+
+    <div class="playlist">
+      <div class="playlist-item">
+        <img src="1.png">
+        <div>
+          <div class="playlist-item-title">ปีใหม่ปีนี้ (LAST SUNSET)</div>
+          <div class="playlist-item-artist">SARAN feat.JEFF SATUR</div>
+        </div>
+        <button class="playlist-item-play"><i class="fas fa-play"></i></button>
+      </div>
+
+      <div class="playlist-item">
+        <img src="2.png">
+        <div>
+          <div class="playlist-item-title">Mistletoe</div>
+          <div class="playlist-item-artist">Justin Bieber</div>
+        </div>
+        <button class="playlist-item-play"><i class="fas fa-play"></i></button>
+      </div>
+
+      <div class="playlist-item">
+        <img src="3.png">
+        <div>
+          <div class="playlist-item-title">รักเธอ 24 ชั่วโมง</div>
+          <div class="playlist-item-artist">💕</div>
+        </div>
+        <button class="playlist-item-play"><i class="fas fa-play"></i></button>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<audio id="click-sound" src="https://cdn.pixabay.com/download/audio/2021/08/04/audio_bb630cc098.mp3?filename=cute-notification-ringtone-1-173850.mp3"></audio>
+<audio id="player"></audio>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/typed.js/2.0.12/typed.min.js"></script>
+
+<script>
+const surpriseButton=document.getElementById("surprise-button");
+const modalOverlay=document.getElementById("modal-overlay");
+const modalClose=document.getElementById("modal-close");
+const clickSound=document.getElementById("click-sound");
+
+new Typed("#typed-text",{
+ strings:["ถึง มิ้ว เนสทำของขวัญชิ้นมาให้เพื่อเป็นของขวัญสำหรับวันปีไหม่เนสตั้งใจทำของขวัญชิ้นนี้มากๆ ไม่รู้ว่ามิ้วจะชอบมันไหมเเต่เนสหวังว่ามิ้วจะชอบนะ เป็นของขวัญชิ้นเเรกที่เนสให้มิ้ว ตอนที่กำลังทำก็มีความสุขมากๆเลยหละ เนสไม่เคยทำอะไรแบบนี้มาก่อน มันพิเศษมากๆสำหรับเนส มีอีกหลายอย่างเลยที่เนสอยากทำให้มิ้ว เนสอยากอยู่กับมิ้วไปนานๆนะครับ I Love You And Happy New Year Milk 💕 "],
+ typeSpeed:28
+});
+
+surpriseButton.onclick=()=>{
+ clickSound.play();
+ modalOverlay.classList.add("active");
+};
+
+modalClose.onclick=()=>{
+ modalOverlay.classList.remove("active");
+};
+modalClose.addEventListener("click", () => {
+    modalOverlay.classList.remove("active");
+});
+
+modalOverlay.addEventListener("click", (e) => {
+    if(e.target === modalOverlay){
+        modalOverlay.classList.remove("active");
+    }
+});
+const audioPlayer = document.getElementById("player");
+let currentButton = null;
+
+// เลือกเพลงตาม index ของ playlist
+const songs = [
+    "newy1.mp3",
+    "newy2.mp3",
+    "newy3.mp3"
+];
+
+// ปุ่มเล่นเพลง
+document.querySelectorAll(".playlist-item-play").forEach((btn, index) => {
+    btn.addEventListener("click", () => {
+
+        // กำลังเล่นปุ่มเดิม → กดอีกครั้งเพื่อหยุด
+        if (currentButton === btn) {
+            audioPlayer.pause();
+            btn.innerHTML = `<i class="fas fa-play"></i>`;
+            currentButton = null;
+            return;
+        }
+
+        // ถ้ามีเพลงอื่นกำลังเล่น → หยุดก่อน
+        if (currentButton) {
+            currentButton.innerHTML = `<i class="fas fa-play"></i>`;
+        }
+
+        // ตั้งเพลงแล้วเล่น
+        audioPlayer.src = songs[index];
+        audioPlayer.play();
+
+        // เปลี่ยนไอคอน
+        btn.innerHTML = `<i class="fas fa-pause"></i>`;
+        currentButton = btn;
+
+        // เมื่อเพลงจบ → รีเซ็ต
+        audioPlayer.onended = ()=>{
+            btn.innerHTML = `<i class="fas fa-play"></i>`;
+            currentButton = null;
+        };
+    });
+});
+
+
+</script>
+
+</body>
+</html>
